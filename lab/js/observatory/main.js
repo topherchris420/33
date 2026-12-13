@@ -1,6 +1,5 @@
-import { mountShell } from "../core/shell.js";
 import { h, $, clear, announce } from "../core/dom.js";
-import { lab, docLink } from "../core/data.js";
+import { lab } from "../core/data.js";
 import { statusChip } from "../core/taxonomy.js";
 import { renderConstellation, makeTooltip, NODE_TYPES } from "./graph.js";
 import { passport, nodeDetail } from "./passport.js";
@@ -8,45 +7,8 @@ import { renderLadders } from "./ladder.js";
 import { claimTable, discrepancyRegister, groundedQuestions } from "./register.js";
 import { s } from "./svg.js";
 
-mountShell();
-
-const ev = await lab.evidence().catch((err) => {
-  clear($("#main"), h("div", { class: "wrap section" }, h("div", { class: "notice warn" }, `The evidence record could not be loaded (${err.message}). Read the generated passports instead: `, h("a", { href: docLink("docs/claims/README.md") }, "claim passports"))));
-  throw err;
-});
-
-// ---------- hero ----------
-function instrument(count) {
-  const svg = s("svg", { viewBox: "0 0 240 240", class: "instrument", role: "img", "aria-label": `${count} accepted inert physical measurements` });
-  svg.append(s("circle", { cx: 120, cy: 120, r: 112, class: "inst-bezel" }), s("circle", { cx: 120, cy: 120, r: 96, class: "inst-face" }));
-  for (let i = 0; i < 60; i++) {
-    const a = (-225 + (270 * i) / 59) * (Math.PI / 180);
-    const major = i % 10 === 0;
-    const r0 = major ? 78 : 84;
-    svg.append(s("line", { x1: 120 + r0 * Math.cos(a), y1: 120 + r0 * Math.sin(a), x2: 120 + 90 * Math.cos(a), y2: 120 + 90 * Math.sin(a), class: major ? "inst-tick major" : "inst-tick" }));
-  }
-  const a0 = -225 * (Math.PI / 180);
-  svg.append(s("text", { x: 120, y: 104, class: "inst-num", "text-anchor": "middle" }, String(count)));
-  svg.append(s("text", { x: 120, y: 182, class: "inst-cap", "text-anchor": "middle" }, "ACCEPTED INERT"));
-  svg.append(s("text", { x: 120, y: 195, class: "inst-cap", "text-anchor": "middle" }, "MEASUREMENTS"));
-  svg.append(s("line", { x1: 120, y1: 120, x2: 120 + 70 * Math.cos(a0), y2: 120 + 70 * Math.sin(a0), class: "inst-needle" }), s("circle", { cx: 120, cy: 120, r: 5, class: "inst-hub" }));
-  return svg;
-}
-
-const c = ev.counts;
-const stat = (value, label, cls = "", title) => h("div", { class: `stat ${cls}`, title }, h("b", { class: "num" }, value), h("span", {}, label));
-clear($("#hero-instrument"), instrument(c.accepted_physical_measurements),
-  h("p", { class: "inst-note" }, "This needle moves only when a named human accepts an inert measurement with a named instrument, method, and uncertainty. No software can move it."));
-clear($("#hero-stats"),
-  stat(c.claims, "claims"),
-  stat(c.claim_status.contradicted || 0, "contradicted", "st-contradicted"),
-  stat(c.claim_status.open || 0, "unresolved", "st-open"),
-  stat(c.claim_status.supported_within_limits || 0, "supported within stated limits", "st-supported"),
-  stat(c.accepted_physical_measurements, "accepted physical measurements", "st-zero"),
-  stat(`${c.discrepancies_open}/${c.discrepancies_total}`, "discrepancies open"),
-  stat(`${c.predictions_not_measured}/${c.predictions_total}`, "predictions not measured", "st-unmeasured"),
-  stat(c.artifacts, "artifacts with SHA-256", "", `${c.current_artifacts} current, ${c.archived_items} items in the failure archive`));
-$("#hero-scope").textContent = ev.scope;
+// The summary has already loaded this record through the shared data cache.
+const ev = await lab.evidence();
 
 // ---------- constellation + passport ----------
 const graphHost = $("#graph");

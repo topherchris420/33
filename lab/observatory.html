@@ -15,26 +15,53 @@
   <main id="main">
     <section class="obs-hero wrap" aria-labelledby="obs-title">
       <div class="obs-hero-copy">
-        <p class="eyebrow">Evidence Observatory · the record, made visible</p>
-        <h1 id="obs-title">What do we <em>actually</em> know?</h1>
-        <p class="lede">Every consequential statement Project 33 makes is a claim with a passport. This page draws the record as it is: what supports each claim, what contradicts it, and what has yet to be measured. Statuses are computed by the repository's own evidence tooling from committed files; nothing here is authored by the page.</p>
-        <p class="obs-scope muted small" id="hero-scope"></p>
-        <div class="cluster obs-jump">
-          <a class="btn primary" href="#constellation">Enter the constellation ↘</a>
-          <a class="btn ghost" href="#ladder">The evidence ladder</a>
-          <a class="btn ghost" href="#register">Discrepancy register</a>
-        </div>
+        <p class="eyebrow">Project 33 &nbsp; / &nbsp; Evidence Observatory</p>
+        <h1 id="obs-title">What do we<br> <em>actually</em> know?</h1>
+        <p class="lede" id="overview-verdict">A calculation can support a claim. Establishing physical performance requires measurements.</p>
+        <details class="obs-guide">
+          <summary>Can a model alone support a claim?</summary>
+          <p>Yes, if the claim is about the model. Two people can check a weather forecast and agree that it predicts rain. Someone still has to look outside to see whether it rained.</p>
+          <p>Project 33 counts a measurement only after a reviewer accepts the record of how it was taken, including the instrument and its uncertainty.</p>
+        </details>
       </div>
-      <div class="obs-hero-inst" id="hero-instrument" aria-live="off"></div>
-      <div class="obs-stats" id="hero-stats" role="list" aria-label="Record state"></div>
+      <div id="hero-stats">
+        <div class="record-overview" id="claim-overview">
+          <p class="muted" role="status" id="record-state">The interactive summary needs JavaScript and the evidence file. <a href="https://github.com/topherchris420/33#current-status">Read the labels on GitHub</a>.</p>
+        </div>
+        <ul class="record-facts" id="record-facts" aria-label="Measurements and record totals" hidden></ul>
+      </div>
+      <div class="obs-actions" hidden>
+        <div class="summary-actions">
+          <button type="button" class="btn" id="copy-summary">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3V16H5"/></svg>
+            Copy summary
+          </button>
+          <button type="button" class="btn" id="print-summary">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3H18V8M6 17H2V8H22V17H18M6 13H18V21H6ZM17 10.5H19"/></svg>
+            Print summary
+          </button>
+        </div>
+        <nav class="obs-jump" aria-label="Observatory views">
+          <a href="#constellation">Constellation</a>
+          <a href="#ladder">Evidence ladder</a>
+          <a href="#register">Discrepancy register</a>
+        </nav>
+        <p id="copy-status" role="status"></p>
+        <textarea id="manual-copy" aria-label="Evidence summary for manual copying" readonly hidden></textarea>
+      </div>
+      <noscript>
+        <p>The <a href="../docs/claims/">claim passports</a>, <a href="../docs/TRACEABILITY.html">traceability matrix</a>
+          and <a href="../docs/DISCREPANCIES.html">discrepancy register</a> also work without JavaScript.</p>
+      </noscript>
+      <p class="summary-source">Project 33 Evidence Observatory · lab/data/evidence.json</p>
     </section>
 
     <section id="constellation" class="obs-constellation" aria-labelledby="const-title">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">01 · Claim constellation</p>
-          <h2 id="const-title">Eight claims, their arguments, and the empty centre.</h2>
-          <p class="muted">Claims sit on the inner orbit; their requirements, predictions, discrepancies, and cited files circle outward. At the centre is the one instrument that would change the most — accepted inert measurements — and it reads zero. Dashed threads are requirements and predictions that can only be answered there.</p>
+          <h2 id="const-title">How the claims connect.</h2>
+          <p class="muted">The centre shows the number of accepted physical measurements. Claims sit on the inner ring. The outer rings show the records behind them.</p>
         </div>
         <div class="obs-toolbar panel">
           <div class="field obs-search">
@@ -67,7 +94,7 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">02 · The evidence ladder</p>
-          <h2 id="ladder-title">Where each claim stands — and the rungs nobody has reached.</h2>
+          <h2 id="ladder-title">What kind of evidence supports a claim?</h2>
           <p class="muted">Two scales, deliberately kept apart. The validation gate is how far a claim has travelled through the project's process; the support level is the strongest evidence that has actually been accepted. Physical rungs are drawn so that their emptiness is visible.</p>
         </div>
         <div class="grid-2" id="ladders"></div>
@@ -116,14 +143,6 @@
     </section>
   </main>
   <div id="shell-footer"></div>
-  <noscript>
-    <div class="wrap section">
-      <p>The interactive observatory needs JavaScript. The same record is published as generated documents:
-        <a href="../docs/claims/">claim passports</a>,
-        <a href="../docs/TRACEABILITY.html">traceability matrix</a>, and
-        <a href="../docs/DISCREPANCIES.html">discrepancy register</a>.</p>
-    </div>
-  </noscript>
-  <script type="module" src="js/observatory/main.js"></script>
+  <script type="module" src="js/observatory/overview.js"></script>
 </body>
 </html>

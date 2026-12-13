@@ -5,7 +5,14 @@ These assets orient readers to Project 33's evidence record. They do not establi
 | File | Origin | Interpretation |
 |---|---|---|
 | [project33-cover.png](project33-cover.png) | AI-generated editorial artwork | A visual metaphor for an inspectable record; no hardware, measurements, or technical geometry are depicted. |
+| [evidence-summary.jpg](evidence-summary.jpg) | Local Chromium capture of the Evidence Observatory | Public overview with the status key and measurement totals. |
 | [evidence-observatory.jpg](evidence-observatory.jpg) | Browser screenshot of the published Evidence Observatory | An actual interface snapshot, not a generated mockup. The image was cropped to the overview region; its contents were not edited. |
+
+## Evidence summary screenshot
+
+Captured on December 12, 2026 (Eastern time) from a local preview of [the Observatory](../../../lab/observatory.html) at revision `c253fee87c6e12b3de79ef1a74050994717f44ad`. The 1440 × 674 JPEG shows the summary region at a 1440 × 900 viewport after the fonts and evidence loaded. No values were edited.
+
+The [browser test](../../../tests/lab_browser/evidence-summary.mjs) compares the displayed totals with [the committed record](../../../lab/data/evidence.json). The image is a dated snapshot. Use the generated README counts for the current record.
 
 ## Evidence Observatory screenshot
 
