@@ -2,9 +2,13 @@
 
 [![Project 33 — The record is the experiment. Conceptual cover with layered archival sheets.](docs/assets/readme/project33-cover.png)](https://topherchris420.github.io/33/lab/observatory.html)
 
-**ONE ROCKET. ZERO EXCUSES.**
+**Project 33 is a design study.** A claim can have support from a model or a software check while its real-world prediction remains unmeasured.
 
-A folding-fin **guided munition** — redesigned from broken to brilliant in six gated phases, with every number labeled and nothing simulated sold as fielded. This is what weapons engineering looks like when the evidence record is the product.
+<!-- evidence:counts -->
+**Record state:** 8 claims · 1 contradicted · 2 unresolved · 5 supported within stated limits · 0 accepted physical measurements · 7 open discrepancies of 27 · 8 of 8 predictions not measured.
+<!-- /evidence:counts -->
+
+**[Read the evidence summary](https://topherchris420.github.io/33/lab/observatory.html)** · [What the labels mean](#how-to-read-the-labels) · [Choose a first visit](#choose-your-first-visit)
 
 [![Project checks](https://github.com/topherchris420/33/actions/workflows/ci.yml/badge.svg)](https://github.com/topherchris420/33/actions/workflows/ci.yml)
 [![Laboratory and site checks](https://github.com/topherchris420/33/actions/workflows/marketing.yml/badge.svg)](https://github.com/topherchris420/33/actions/workflows/marketing.yml)
@@ -12,15 +16,15 @@ A folding-fin **guided munition** — redesigned from broken to brilliant in six
 
 > **The rocket is the specimen. The record is the experiment.**
 
-**[See the rocket](#guided-munition-configuration)** · **[Explore the evidence](https://topherchris420.github.io/33/lab/observatory.html)** · **[Enter the laboratory](https://topherchris420.github.io/33/lab/)** · **[Start here](docs/START_HERE.md)**
+**[See the rocket](#guided-munition-configuration)** · **[Enter the laboratory](https://topherchris420.github.io/33/lab/)** · **[Start here](docs/START_HERE.md)**
 
-[The numbers](#the-numbers) · [Current status](#current-status) · [First visit](#choose-your-first-visit) · [Offline review](#reproduce-the-review) · [Claim status](#claim-status) · [Development](#develop-and-verify) · [Contribute](#contribute)
+[The numbers](#the-numbers) · [Current status](#current-status) · [Offline review](#reproduce-the-review) · [Claim status](#claim-status) · [Development](#develop-and-verify) · [Contribute](#contribute)
 
 *Cover: conceptual artwork, not a photograph, technical drawing, or test result. [Image sources and provenance](docs/assets/readme/README.md).*
 
 ## The numbers
 
-Spec-sheet energy, evidence-grade discipline. Every figure below is **MODELED** — designed, cross-checked, and committed, but not yet measured on hardware. When hardware speaks, the [live-fire log](docs/MILITARY/LIVE_FIRE_LOG.md) — not this table — flips the labels.
+**Modeled results only.** These figures come from calculations and simulations. Physical performance remains unverified.
 
 | Spec | Value | How it got there |
 |---|---|---|
@@ -40,13 +44,13 @@ Spec-sheet energy, evidence-grade discipline. Every figure below is **MODELED** 
 
 Project 33 began as an **inert bench-validation prototype**. It now contains a complete guided-munition design study: corrected models, compiling firmware, a browser laboratory, and a phased live-fire program — built in six gated phases under the program sponsor's direction, with every weaponized-scope override registered in the [militarization deviation register](docs/MILITARY/DEVIATIONS.md).
 
-**Zero physical measurements. Not flight-tested. And proud of saying so.** That sentence is what makes every other sentence on this page trustworthy. Software checks, simulated outputs, and rendered assemblies each have a defined scope; none substitutes for an accepted physical measurement.
+### How to read the labels
 
-<!-- evidence:counts -->
-**Record state:** 8 claims · 1 contradicted · 2 unresolved · 5 supported within stated limits · 0 accepted physical measurements · 7 open discrepancies of 27 · 8 of 8 predictions not measured.
-<!-- /evidence:counts -->
+- **Supported within stated limits** means the evidence backs the specific statement. A calculation can pass a software check while its prediction remains unmeasured.
+- **Unresolved** means information is missing or a question remains open.
+- **Contradicted** means the evidence conflicts with the claim or one of its requirements.
 
-The summary and claim table below are generated from the committed record. **Supported within stated limits** means support for the statement at its recorded evidence class; it does not mean hardware validation. Contradictions and unresolved questions remain visible — on purpose.
+The [claim table](#claim-status) and the summary above come from the same committed record. The status describes the claim. The evidence column tells you what kind of support it has.
 
 | What is available | What it establishes |
 |---|---|
@@ -71,11 +75,11 @@ The browser laboratory is read-only. Its values come from committed sources; syn
 
 ## The evidence, made visible
 
-[![The live Evidence Observatory interface: eight claims, one contradicted, two unresolved, five supported within stated limits, and zero accepted physical measurements.](docs/assets/readme/evidence-observatory.jpg)](https://topherchris420.github.io/33/lab/observatory.html)
+[![Project 33 evidence summary showing eight claims. Five have support within stated limits, two are unresolved, one is contradicted and there are no accepted physical measurements.](docs/assets/readme/evidence-summary.jpg)](https://topherchris420.github.io/33/lab/observatory.html)
 
-*Actual screenshot of the published Evidence Observatory, captured 2026-11-15 UTC. This is a dated interface snapshot; the generated summary and [claim table](#claim-status) describe the committed record. [Capture provenance](docs/assets/readme/README.md).*
+*Browser capture from December 12, 2026. For current figures, see the generated [claim table](#claim-status). [Screenshot source](docs/assets/readme/README.md#evidence-summary-screenshot).*
 
-The Observatory lets you follow a claim into its requirements, cited artifacts, review history, and missing evidence. Its constellation, evidence ladder, and table show the same record in different forms. The offline review below makes that record available without the website.
+Each segment represents one claim. The labels beside the circle explain what each status means. **Copy summary** includes the limits of the evidence and a link to the page. **Print summary** puts just the overview on paper.
 
 <details>
 <summary><b>The design, drawn from its own data</b> · modeled material</summary>
